@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — a common measure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       HEADER (sticky)
+       ===================================================================== -->
+  <header class="nav" id="site-nav">
+    <div class="wordmark">
+      <a href="index.html">
+        <div class="name">A Common Measure</div>
+        <div class="sub">Research Studio</div>
+      </a>
+    </div>
+    <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- =================================================================
+         01 HEADER
+         ================================================================= -->
+    <section class="about-head" data-screen-label="01 Header">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Index</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">About</span>
+      </nav>
+      <h1 class="page-title">About</h1>
+    </section>
+
+    <!-- =================================================================
+         02 LEAD (studio quote)
+         ================================================================= -->
+    <section class="two-col lead-section" data-screen-label="02 Lead"
+      style="padding: clamp(40px, 6vw, 96px) var(--pad) clamp(56px, 8vw, 120px);">
+      <div class="section-label lead-label">
+        <span class="em" aria-hidden="true"></span>
+        The studio
+      </div>
+      <p class="lead-quote">
+        Common Measure is a research studio in Paris integrating the
+        <span class="accent">shared experimental character of design.</span>
+        We believe research that cannot be communicated is not yet complete.
+      </p>
+    </section>
+
+    <!-- =================================================================
+         03 BODY ("What we do" — placeholder)
+         ================================================================= -->
+    <section class="two-col body-section" data-screen-label="03 Body"
+      style="padding: clamp(40px, 6vw, 80px) var(--pad) clamp(64px, 9vw, 130px);">
+      <div class="section-label">
+        <span class="em" aria-hidden="true"></span>
+        What we do
+      </div>
+      <div class="body-content">
+        <div class="placeholder">
+          <strong>Copy in progress</strong>
+          More about how we work, who we work with, and the methods we lean
+          on will live here. Drop the next pass of copy and it will slot
+          straight into this column.
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         04 AT A GLANCE
+         ================================================================= -->
+    <section class="two-col meta-section" data-screen-label="04 At a glance"
+      style="padding: clamp(40px, 6vw, 80px) var(--pad) clamp(64px, 9vw, 130px);">
+      <div class="section-label">
+        <span class="em" aria-hidden="true"></span>
+        At a glance
+      </div>
+      <dl class="meta-grid">
+        <div class="meta-cell">
+          <dt class="k">Founded</dt>
+          <dd class="v">2025, in Paris</dd>
+        </div>
+        <div class="meta-cell">
+          <dt class="k">Disciplines</dt>
+          <dd class="v">Research, data design, knowledge systems</dd>
+        </div>
+        <div class="meta-cell">
+          <dt class="k">Working languages</dt>
+          <dd class="v">English &amp; French</dd>
+        </div>
+        <div class="meta-cell">
+          <dt class="k">Currently</dt>
+          <dd class="v">Open to first collaborators</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- =================================================================
+         05 CONTACT
+         ================================================================= -->
+    <section class="contact-band" data-screen-label="05 Contact">
+      <h2>Tell us what you&#8217;re trying to understand.</h2>
+      <a class="contact-link" href="mailto:hello@commonmeasure.studio">
+        hello@commonmeasure.studio
+        <span class="ar" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <!-- =================================================================
+         06 FOOTER
+         ================================================================= -->
+    <footer class="footer footer-about" data-screen-label="06 Footer">
+      <div class="footer-dot" aria-hidden="true"></div>
+      <div class="ghost l1" aria-hidden="true">common</div>
+      <div class="ghost l2" aria-hidden="true">measure</div>
+    </footer>
+
+  </main>
+
+  <!-- =====================================================================
+       MENU OVERLAY
+       ===================================================================== -->
+  <div class="menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="menu-top">
+      <div class="wordmark">
+        <a href="index.html">
+          <div class="name">A Common Measure</div>
+          <div class="sub">Research Studio</div>
+        </a>
+      </div>
+      <button class="menu-close" id="menu-close" aria-label="Close menu"></button>
+    </div>
+    <nav class="menu-body">
+      <ul class="menu-links">
+        <li><a href="index.html">Index</a></li>
+        <li><a href="case-studies.html">Case Studies</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="mailto:hello@commonmeasure.studio">Contact</a></li>
+      </ul>
+      <div class="menu-meta">
+        <div>
+          <strong>Studio</strong>
+          12 rue de la Roquette<br />
+          75011 Paris, France
+        </div>
+        <div>
+          <strong>Contact</strong>
+          hello@commonmeasure.studio
+        </div>
+        <div>
+          <strong>Office hours</strong>
+          Mon — Fri, 09:00 — 18:00 CET
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
