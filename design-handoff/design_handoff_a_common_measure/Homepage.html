@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>a common measure — Data services for consequential work.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #F4EFE7;
+    --lime: #BFCC52;
+    --lime-deep: #A8B544;
+    --charcoal: #1B1B1B;
+    --muted: rgba(27,27,27,0.48);
+    --hairline: rgba(27,27,27,0.11);
+    --hairline-strong: rgba(27,27,27,0.14);
+    --ghost: rgba(27,27,27,0.07);
+    --pad: clamp(20px, 3.5vw, 56px);
+
+    /* Tweakable hero/CTA tokens — driven by the Tweaks panel */
+    --hero-width: 26ch;
+    --hero-size-min: 26px;
+    --hero-size-max: 46px;
+    --hero-leading: 1.16;
+    --cta-pad-y: 18px;
+    --cta-pad-x: 22px;
+    --cta-radius: 12px;
+    --cta-label-size: 11.5px;
+    --cta-title-size: 17px;
+    --cta-arrow-size: 38px;
+    --cta-min-h: 80px;
+    --cta-col: minmax(240px, 0.7fr);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11";
+  }
+  .serif {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .muted { color: var(--muted); }
+  .hairline { border-color: var(--hairline); }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--ivory);
+    padding: 22px var(--pad);
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 0.5px solid transparent;
+    transition: border-color .2s ease;
+  }
+  .nav.scrolled { border-bottom-color: var(--hairline); }
+  .wordmark { line-height: 1; }
+  .wordmark .name {
+    font-size: 13.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .wordmark .sub {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .menu-btn {
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 0.5px solid var(--hairline);
+    background: transparent;
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .menu-btn:hover { background: rgba(27,27,27,0.04); border-color: rgba(27,27,27,0.22); }
+  .menu-btn .bars { display: grid; gap: 4px; }
+  .menu-btn .bars span {
+    display: block; width: 14px; height: 1.25px; background: var(--charcoal);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: clamp(80px, 14vw, 220px) var(--pad) clamp(40px, 6vw, 84px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--cta-col);
+    gap: clamp(24px, 4vw, 80px);
+    align-items: end;
+    min-height: 78vh;
+  }
+  .hero-text {
+    font-size: clamp(var(--hero-size-min), 3.4vw, var(--hero-size-max));
+    line-height: var(--hero-leading);
+    font-weight: 700;
+    letter-spacing: -0.018em;
+    max-width: var(--hero-width);
+    text-wrap: balance;
+  }
+  .hero-text .serif {
+    font-weight: 500;
+    font-size: 1.02em;
+  }
+  .cta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px;
+    background: var(--lime);
+    color: var(--charcoal);
+    padding: var(--cta-pad-y) var(--cta-pad-x);
+    border-radius: var(--cta-radius);
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+    min-height: var(--cta-min-h);
+  }
+  .cta:hover { background: var(--lime-deep); }
+  .cta:hover .cta-arrow { transform: translateX(3px); }
+  .cta-label { font-size: var(--cta-label-size); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .cta-title { font-size: var(--cta-title-size); font-weight: 600; margin-top: 4px; letter-spacing: -0.01em; }
+  .cta-arrow {
+    flex: 0 0 auto;
+    width: var(--cta-arrow-size); height: var(--cta-arrow-size); border-radius: 999px;
+    background: var(--charcoal); color: var(--lime);
+    display: grid; place-items: center;
+    transition: transform .25s ease;
+  }
+  .cta-arrow svg { display: block; }
+
+  /* ---------- SERVICES ---------- */
+  .services {
+    background: var(--lime);
+    padding: clamp(40px, 6vw, 80px) var(--pad) clamp(56px, 8vw, 110px);
+  }
+  .services-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 28px;
+    border-bottom: 0.5px solid var(--hairline-strong);
+  }
+  .services-head .eyebrow .em {
+    display: inline-block; width: 16px; height: 1.5px; background: var(--charcoal);
+    vertical-align: middle; margin-right: 10px; transform: translateY(-2px);
+  }
+  .services-head .count {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(27,27,27,0.7);
+  }
+  .acc-row { border-bottom: 0.5px solid var(--hairline-strong); }
+  .acc-trigger {
+    width: 100%; background: transparent; border: 0; cursor: pointer;
+    padding: 28px 4px;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--charcoal);
+    text-align: left;
+  }
+  .acc-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(26px, 3vw, 38px);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .acc-icon {
+    width: 28px; height: 28px; position: relative;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1);
+    flex: 0 0 auto;
+  }
+  .acc-icon::before, .acc-icon::after {
+    content: ""; position: absolute; inset: 0;
+    background: var(--charcoal);
+  }
+  .acc-icon::before { width: 100%; height: 1.5px; top: 50%; left: 0; transform: translateY(-50%); }
+  .acc-icon::after { width: 1.5px; height: 100%; left: 50%; top: 0; transform: translateX(-50%); transition: opacity .25s ease; }
+  .acc-row.open .acc-icon { transform: rotate(45deg); }
+
+  .acc-body {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .acc-inner {
+    padding: 4px 4px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 80px);
+    max-width: 1100px;
+  }
+  .acc-desc {
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: rgba(27,27,27,0.78);
+    max-width: 56ch;
+  }
+  .acc-subs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; align-content: start; }
+  .acc-subs li {
+    font-size: 14px; letter-spacing: 0.04em;
+    display: flex; gap: 12px; align-items: baseline;
+    color: rgba(27,27,27,0.82);
+  }
+  .acc-subs li .idx {
+    font-variant-numeric: tabular-nums;
+    color: rgba(27,27,27,0.55);
+    font-size: 11px; letter-spacing: 0.1em;
+    min-width: 22px;
+  }
+
+  /* ---------- SELECTED WORK ---------- */
+  .work {
+    background: var(--ivory);
+    padding: clamp(56px, 8vw, 110px) var(--pad) clamp(56px, 8vw, 110px);
+  }
+  .work-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 36px;
+  }
+  .work-head .eyebrow .em {
+    display: inline-block; width: 16px; height: 1.5px; background: var(--lime);
+    vertical-align: middle; margin-right: 10px; transform: translateY(-2px);
+  }
+  .work-head .count {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: var(--hairline);
+    gap: 1px;
+    border: 0.5px solid var(--hairline);
+  }
+  .work-card {
+    background: var(--ivory);
+    padding: 22px 22px 26px;
+    display: flex; flex-direction: column; gap: 18px;
+    cursor: pointer;
+    transition: background .25s ease;
+    position: relative;
+  }
+  .work-card:hover { background: #EEE7DC; }
+  .work-card:hover .work-arrow { color: var(--lime-deep); transform: translate(2px, -2px); }
+  .work-card:hover .ph-overlay { opacity: 1; }
+  .work-thumb {
+    aspect-ratio: 4 / 3;
+    background: #E7E7C9;
+    border: 0.5px solid var(--hairline);
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .work-thumb svg { display: block; width: 100%; height: 100%; }
+  .work-thumb .ph-label {
+    position: absolute; bottom: 10px; left: 12px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(27,27,27,0.55);
+  }
+  .ph-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(191,204,82,0.0), rgba(191,204,82,0.18));
+    opacity: 0; transition: opacity .25s ease;
+  }
+  .work-meta-row {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  }
+  .work-num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .work-arrow {
+    width: 32px; height: 32px;
+    color: var(--charcoal);
+    transition: color .25s ease, transform .25s ease;
+    flex: 0 0 auto;
+  }
+  .work-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .work-client { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .work-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .pill {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--charcoal);
+    border: 0.5px solid rgba(27,27,27,0.08);
+  }
+
+  /* ---------- TICKER ---------- */
+  .ticker {
+    display: flex;
+    align-items: stretch;
+    border-top: 0.5px solid var(--hairline);
+    border-bottom: 0.5px solid var(--hairline);
+    background: var(--ivory);
+    overflow: hidden;
+  }
+  .ticker-label {
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 18px 26px;
+    display: flex; align-items: center; gap: 14px;
+    border-right: 0.5px solid var(--hairline);
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .ticker-label::before {
+    content: "";
+    width: 8px; height: 8px; background: var(--lime);
+    transform: rotate(45deg);
+    flex: 0 0 auto;
+  }
+  .ticker-track {
+    flex: 1 1 0; min-width: 0;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .ticker-track::before, .ticker-track::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 48px; z-index: 2; pointer-events: none;
+  }
+  .ticker-track::before { left: 0; background: linear-gradient(90deg, var(--ivory), transparent); }
+  .ticker-track::after  { right: 0; background: linear-gradient(270deg, var(--ivory), transparent); }
+  .ticker-strip {
+    display: flex; gap: 0;
+    animation: ticker 38s linear infinite;
+    will-change: transform;
+  }
+  .ticker-strip:hover { animation-play-state: paused; }
+  .ticker-item {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(27,27,27,0.66);
+    padding: 18px 36px;
+    display: flex; align-items: center; gap: 28px;
+    white-space: nowrap;
+  }
+  .ticker-item .dot {
+    width: 8px; height: 8px; background: var(--lime);
+    transform: rotate(45deg);
+    flex: 0 0 auto;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ---------- ABOUT TEASER ---------- */
+  .about {
+    background: var(--ivory);
+    padding: clamp(36px, 5vw, 64px) var(--pad);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: clamp(20px, 4vw, 60px);
+  }
+  .about-quote {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(20px, 2.1vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    max-width: 22ch;
+  }
+  .about-link {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--lime);
+    display: inline-flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .about-link:hover { border-bottom-color: var(--charcoal); }
+  .about-link .ar { display: inline-block; transition: transform .2s ease; }
+  .about-link:hover .ar { transform: translate(2px, -2px); }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    background: var(--ivory);
+    position: relative;
+    overflow: hidden;
+    padding: clamp(20px, 3vw, 36px) 0 0;
+    height: clamp(260px, 30vw, 420px);
+  }
+  .footer-dot {
+    position: absolute;
+    top: clamp(40px, 5vw, 56px);
+    right: clamp(20px, 3.5vw, 56px);
+    width: 12px; height: 12px; border-radius: 999px;
+    background: var(--lime);
+    z-index: 2;
+  }
+  .ghost {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    color: var(--ghost);
+    line-height: 0.82;
+    letter-spacing: -0.045em;
+    font-size: clamp(180px, 28vw, 460px);
+    white-space: nowrap;
+    user-select: none;
+  }
+  .ghost.l1 { bottom: 48%; }
+  .ghost.l2 { bottom: 0; }
+
+  /* ---------- MENU OVERLAY ---------- */
+  .menu-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: var(--ivory);
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s ease;
+    display: flex; flex-direction: column;
+  }
+  .menu-overlay.open { opacity: 1; pointer-events: auto; }
+  .menu-top {
+    padding: 22px var(--pad);
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 0.5px solid var(--hairline);
+  }
+  .menu-close {
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 0.5px solid var(--hairline);
+    background: transparent;
+    cursor: pointer;
+    display: grid; place-items: center;
+    position: relative;
+  }
+  .menu-close::before, .menu-close::after {
+    content: ""; position: absolute; width: 16px; height: 1.25px; background: var(--charcoal);
+    top: 50%; left: 50%;
+  }
+  .menu-close::before { transform: translate(-50%,-50%) rotate(45deg); }
+  .menu-close::after  { transform: translate(-50%,-50%) rotate(-45deg); }
+  .menu-body {
+    flex: 1; padding: clamp(40px, 6vw, 80px) var(--pad);
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 60px);
+  }
+  .menu-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .menu-links a {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(40px, 7vw, 96px);
+    line-height: 1.05;
+    color: var(--charcoal); text-decoration: none;
+    letter-spacing: -0.015em;
+    transition: color .2s ease, transform .2s ease;
+    display: inline-block;
+  }
+  .menu-links a:hover { color: var(--lime-deep); transform: translateX(8px); }
+  .menu-meta { align-self: end; display: grid; gap: 18px; font-size: 13px; color: var(--muted); }
+  .menu-meta strong { color: var(--charcoal); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11.5px; display: block; margin-bottom: 6px; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 80px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .acc-inner { grid-template-columns: 1fr; }
+    .about { flex-direction: column; align-items: flex-start; }
+    .menu-body { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<script type="text/babel" data-presets="react">
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "heroWidth": 29,
+  "heroSize": 46,
+  "heroLeading": 1.16,
+  "ctaSize": "compact",
+  "accent": "#BFCC52"
+}/*EDITMODE-END*/;
+
+const CTA_SIZES = {
+  compact: { padY: 16, padX: 20, radius: 10, label: 11, title: 16, arrow: 34, minH: 72, col: "minmax(220px, 0.62fr)" },
+  regular: { padY: 18, padX: 22, radius: 12, label: 11.5, title: 17, arrow: 38, minH: 80, col: "minmax(240px, 0.7fr)" },
+  large:   { padY: 22, padX: 26, radius: 12, label: 13, title: 20, arrow: 44, minH: 96, col: "minmax(280px, 0.8fr)" },
+};
+
+const { useState, useEffect, useRef } = React;
+
+// ----- DATA -----
+const SERVICES = [
+{
+  name: "Research Design",
+  desc: "We translate consequential questions into rigorous, fundable research programs. Mixed-method study design, sampling strategy, and instrument development built to withstand scrutiny — and to surface findings that move decisions.",
+  subs: [
+  "Study design & methodology",
+  "Survey instrument design",
+  "Qualitative protocols",
+  "Sampling & ethics review"]
+
+},
+{
+  name: "Inquiry",
+  desc: "Fieldwork and analysis carried out by senior researchers. We work directly with communities, archives, and institutional partners — collecting evidence that is precise, contextual, and accountable to the people it concerns.",
+  subs: [
+  "Fieldwork & interviews",
+  "Quantitative analysis",
+  "Document & policy review",
+  "Synthesis & sense-making"]
+
+},
+{
+  name: "Data Design",
+  desc: "We turn data into legible, defensible artifacts: dashboards, indices, visual essays, and printed reports. Every chart we publish is editorially edited — built to clarify, not to perform.",
+  subs: [
+  "Indicators & indices",
+  "Editorial visualisation",
+  "Dashboards & tools",
+  "Print & report design"]
+
+},
+{
+  name: "Knowledge Systems",
+  desc: "Long-term infrastructure for organisations that produce knowledge as their core output. Taxonomies, internal databases, and publishing pipelines — designed so that what you learn today is still useful in ten years.",
+  subs: [
+  "Taxonomy & data models",
+  "Internal databases",
+  "Publishing pipelines",
+  "Documentation & training"]
+
+}];
+
+
+const WORK = [
+{
+  n: "01",
+  title: "NarratEQ",
+  client: "Gender Data Platform — Open Society",
+  tags: ["Data Design", "Knowledge Systems"],
+  swatch: "#A8B544"
+},
+{
+  n: "02",
+  title: "Philanthropic Intelligence",
+  client: "Independent research database",
+  tags: ["Inquiry", "Knowledge Systems"],
+  swatch: "#C7D266"
+},
+{
+  n: "03",
+  title: "Access to Finance",
+  client: "Multilateral development bank",
+  tags: ["Research Design", "Inquiry"],
+  swatch: "#B5C04F"
+},
+{
+  n: "04",
+  title: "State of Online Harms 2026",
+  client: "Civil society coalition",
+  tags: ["Research Design", "Data Design"],
+  swatch: "#9CAA3F"
+}];
+
+
+const TICKER = [
+"Foundations",
+"Development Institutions",
+"Civil Society",
+"Design Studios",
+"Think Tanks"];
+
+
+// ----- COMPONENTS -----
+function Nav({ onOpenMenu }) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  return (
+    <header className={"nav " + (scrolled ? "scrolled" : "")}>
+      <div className="wordmark">
+        <div className="name">A Common Measure</div>
+        <div className="sub serif">Research Studio</div>
+      </div>
+      <button className="menu-btn" aria-label="Open menu" onClick={onOpenMenu}>
+        <span className="bars"><span></span><span></span></span>
+      </button>
+    </header>);
+
+}
+
+function Hero() {
+  return (
+    <section className="hero" data-screen-label="01 Hero">
+      <h1 className="hero-text" style={{ width: "500px" }}>
+        We design <span className="serif">instruments</span> and craft <span className="serif">stories</span> through which institutions come to understand the world, and act on what they find.
+      </h1>
+      <a className="cta" href="mailto:hello@commonmeasure.studio">
+        <div>
+          <div className="cta-title">Get in Touch</div>
+        </div>
+        <span className="cta-arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M4 9h10M9 4l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+      </a>
+    </section>);
+
+}
+
+function AccordionRow({ s, idx, open, onToggle }) {
+  const innerRef = useRef(null);
+  const [h, setH] = useState(0);
+  useEffect(() => {
+    if (open && innerRef.current) {
+      setH(innerRef.current.scrollHeight);
+    } else {
+      setH(0);
+    }
+  }, [open]);
+  return (
+    <div className={"acc-row " + (open ? "open" : "")}>
+      <button className="acc-trigger" onClick={onToggle} aria-expanded={open}>
+        <span className="acc-name">{s.name}</span>
+        <span className="acc-icon" aria-hidden="true"></span>
+      </button>
+      <div className="acc-body" style={{ maxHeight: h + "px" }}>
+        <div ref={innerRef} className="acc-inner">
+          <p className="acc-desc">{s.desc}</p>
+          <ul className="acc-subs">
+            {s.subs.map((sub, i) =>
+            <li key={i}>
+                <span className="idx">{String(i + 1).padStart(2, '0')}</span>
+                <span>{sub}</span>
+              </li>
+            )}
+          </ul>
+        </div>
+      </div>
+    </div>);
+
+}
+
+function Services() {
+  const [open, setOpen] = useState(0);
+  return (
+    <section className="services" data-screen-label="02 Services">
+      <div className="services-head">
+        <div className="eyebrow"><span className="em"></span>Our Practice</div>
+      </div>
+      <div className="acc-list">
+        {SERVICES.map((s, i) =>
+        <AccordionRow
+          key={s.name}
+          s={s}
+          idx={i}
+          open={open === i}
+          onToggle={() => setOpen(open === i ? -1 : i)} />
+
+        )}
+      </div>
+    </section>);
+
+}
+
+function Placeholder({ color, label }) {
+  // Subtle striped placeholder — lime-tinted
+  const stripeId = `s-${label.replace(/\s+/g, '-')}`;
+  return (
+    <div className="work-thumb" style={{ background: color }}>
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id={stripeId} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(27,27,27,0.05)" strokeWidth="6" />
+          </pattern>
+        </defs>
+        <rect width="400" height="300" fill={color} />
+        <rect width="400" height="300" fill={`url(#${stripeId})`} />
+      </svg>
+      <div className="ph-overlay"></div>
+      <div className="ph-label">— Project still</div>
+    </div>);
+
+}
+
+function WorkCard({ w }) {
+  return (
+    <article className="work-card">
+      <Placeholder color={w.swatch} label={w.title} />
+      <div className="work-meta-row">
+        <div style={{ flex: 1 }}>
+          <div className="work-num">{w.n} —</div>
+          <h3 className="work-title">{w.title}</h3>
+          <div className="work-client">{w.client}</div>
+          <div className="work-tags">
+            {w.tags.map((t) => <span key={t} className="pill">{t}</span>)}
+          </div>
+        </div>
+        <svg className="work-arrow" viewBox="0 0 32 32" fill="none">
+          <path d="M10 22L22 10M22 10H12M22 10V20" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </div>
+    </article>);
+
+}
+
+function Work() {
+  return (
+    <section className="work" data-screen-label="03 Work">
+      <div className="work-head">
+        <div className="eyebrow"><span className="em"></span>Selected Work</div>
+        <div className="count">(04 projects)</div>
+      </div>
+      <div className="work-grid">
+        {WORK.map((w) => <WorkCard key={w.n} w={w} />)}
+      </div>
+    </section>);
+
+}
+
+function Ticker() {
+  // Render the list twice for a seamless loop
+  const items = [...TICKER, ...TICKER];
+  return (
+    <section className="ticker" data-screen-label="04 Ticker" aria-label="Who we work with">
+      <div className="ticker-label">Who We Work With</div>
+      <div className="ticker-track">
+        <div className="ticker-strip">
+          {items.map((t, i) =>
+          <div className="ticker-item" key={i}>
+              <span className="dot"></span>
+              <span>{t}</span>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>);
+
+}
+
+function About() {
+  return (
+    <section className="about" data-screen-label="05 About">
+      <div className="about-quote">A collective working at the intersection of data and communication.</div>
+      <a className="about-link" href="About.html">About the studio <span className="ar">↗</span></a>
+    </section>);
+
+}
+
+function Footer() {
+  return (
+    <footer className="footer" data-screen-label="06 Footer" aria-hidden="false">
+      <div className="footer-dot"></div>
+      <div className="ghost l1">common</div>
+      <div className="ghost l2">measure</div>
+    </footer>);
+
+}
+
+function MenuOverlay({ open, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => {if (e.key === 'Escape') onClose();};
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return (
+    <div className={"menu-overlay " + (open ? "open" : "")}>
+      <div className="menu-top">
+        <div className="wordmark">
+          <div className="name">A Common Measure</div>
+          <div className="sub serif">Research Studio</div>
+        </div>
+        <button className="menu-close" onClick={onClose} aria-label="Close menu"></button>
+      </div>
+      <div className="menu-body">
+        <ul className="menu-links">
+          <li><a href="#" onClick={onClose}>Index</a></li>
+          <li><a href="Case Studies.html">Case Studies</a></li>
+          <li><a href="About.html">About</a></li>
+          <li><a href="mailto:hello@commonmeasure.studio">Contact</a></li>
+        </ul>
+        <div className="menu-meta">
+          <div>
+            <strong>Studio</strong>
+            12 rue de la Roquette<br />
+            75011 Paris, France
+          </div>
+          <div>
+            <strong>Contact</strong>
+            studio@commonmeasure.studio<br />
+            +33 1 84 60 12 00
+          </div>
+          <div>
+            <strong>Office hours</strong>
+            Mon — Fri, 09:00 — 18:00 CET
+          </div>
+        </div>
+      </div>
+    </div>);
+
+}
+
+function mixWithBlack(hex, amt) {
+  const h = hex.replace('#','');
+  const r = parseInt(h.substr(0,2),16);
+  const g = parseInt(h.substr(2,2),16);
+  const b = parseInt(h.substr(4,2),16);
+  const mix = (c) => Math.round(c * (1 - amt));
+  const to2 = (n) => n.toString(16).padStart(2,'0');
+  return '#' + to2(mix(r)) + to2(mix(g)) + to2(mix(b));
+}
+
+function Tweaks({ t, setTweak }) {
+  return (
+    <TweaksPanel>
+      <TweakSection label="Hero" />
+      <TweakSlider label="Text width" value={t.heroWidth} min={14} max={40} step={1} unit="ch"
+                   onChange={(v) => setTweak('heroWidth', v)} />
+      <TweakSlider label="Text size"  value={t.heroSize}  min={28} max={64} step={1} unit="px"
+                   onChange={(v) => setTweak('heroSize', v)} />
+      <TweakSlider label="Line height" value={t.heroLeading} min={1.0} max={1.4} step={0.02}
+                   onChange={(v) => setTweak('heroLeading', v)} />
+      <TweakSection label="CTA card" />
+      <TweakRadio  label="Size" value={t.ctaSize}
+                   options={['compact','regular','large']}
+                   onChange={(v) => setTweak('ctaSize', v)} />
+      <TweakSection label="Accent" />
+      <TweakColor  label="Lime" value={t.accent}
+                   options={['#BFCC52', '#D9E07A', '#8FA040', '#E8C44A']}
+                   onChange={(v) => setTweak('accent', v)} />
+    </TweaksPanel>
+  );
+}
+
+function App() {
+  const [menu, setMenu] = useState(false);
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  useEffect(() => { document.body.style.overflow = menu ? 'hidden' : ''; }, [menu]);
+  useEffect(() => {
+    const r = document.documentElement.style;
+    const cta = CTA_SIZES[t.ctaSize] || CTA_SIZES.compact;
+    r.setProperty('--hero-width', t.heroWidth + 'ch');
+    r.setProperty('--hero-size-max', t.heroSize + 'px');
+    r.setProperty('--hero-size-min', Math.max(22, Math.round(t.heroSize * 0.58)) + 'px');
+    r.setProperty('--hero-leading', String(t.heroLeading));
+    r.setProperty('--cta-pad-y', cta.padY + 'px');
+    r.setProperty('--cta-pad-x', cta.padX + 'px');
+    r.setProperty('--cta-radius', cta.radius + 'px');
+    r.setProperty('--cta-label-size', cta.label + 'px');
+    r.setProperty('--cta-title-size', cta.title + 'px');
+    r.setProperty('--cta-arrow-size', cta.arrow + 'px');
+    r.setProperty('--cta-min-h', cta.minH + 'px');
+    r.setProperty('--cta-col', cta.col);
+    r.setProperty('--lime', t.accent);
+    r.setProperty('--lime-deep', mixWithBlack(t.accent, 0.15));
+  }, [t]);
+  return (
+    <React.Fragment>
+      <Nav onOpenMenu={() => setMenu(true)} />
+      <main>
+        <Hero />
+        <Services />
+        <Ticker />
+        <About />
+        <Footer />
+      </main>
+      <MenuOverlay open={menu} onClose={() => setMenu(false)} />
+      <Tweaks t={t} setTweak={setTweak} />
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

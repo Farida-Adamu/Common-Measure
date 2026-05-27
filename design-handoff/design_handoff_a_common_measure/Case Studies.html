@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Case Studies — a common measure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #F4EFE7;
+    --lime: #BFCC52;
+    --lime-deep: #A8B544;
+    --charcoal: #1B1B1B;
+    --muted: rgba(27,27,27,0.48);
+    --hairline: rgba(27,27,27,0.11);
+    --hairline-strong: rgba(27,27,27,0.14);
+    --ghost: rgba(27,27,27,0.07);
+    --pad: clamp(20px, 3.5vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .serif {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--ivory);
+    padding: 22px var(--pad);
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 0.5px solid transparent;
+    transition: border-color .2s ease;
+  }
+  .nav.scrolled { border-bottom-color: var(--hairline); }
+  .wordmark { line-height: 1; }
+  .wordmark a { color: inherit; text-decoration: none; }
+  .wordmark .name {
+    font-size: 13.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .wordmark .sub {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .menu-btn {
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 0.5px solid var(--hairline);
+    background: transparent;
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .menu-btn:hover { background: rgba(27,27,27,0.04); border-color: rgba(27,27,27,0.22); }
+  .menu-btn .bars { display: grid; gap: 4px; }
+  .menu-btn .bars span {
+    display: block; width: 14px; height: 1.25px; background: var(--charcoal);
+  }
+
+  /* ---------- PAGE HEAD ---------- */
+  .page-head {
+    padding: clamp(80px, 12vw, 180px) var(--pad) clamp(40px, 6vw, 72px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 80px);
+    align-items: end;
+    border-bottom: 0.5px solid var(--hairline);
+  }
+  .page-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(48px, 8vw, 112px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    margin: 0;
+    max-width: 14ch;
+  }
+  .page-lede {
+    font-size: clamp(15px, 1.2vw, 18px);
+    line-height: 1.5;
+    color: rgba(27,27,27,0.78);
+    max-width: 42ch;
+    padding-bottom: 8px;
+  }
+  .crumbs {
+    display: flex; gap: 10px; align-items: center;
+    margin-bottom: 24px;
+    font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+  }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--charcoal); }
+  .crumbs .sep { color: var(--hairline-strong); }
+
+  /* ---------- LIST ---------- */
+  .list {
+    padding: 0 var(--pad) clamp(80px, 10vw, 140px);
+  }
+  .list-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 28px 0;
+    border-bottom: 0.5px solid var(--hairline-strong);
+  }
+  .list-head .eyebrow .em {
+    display: inline-block; width: 16px; height: 1.5px; background: var(--lime);
+    vertical-align: middle; margin-right: 10px; transform: translateY(-2px);
+  }
+  .list-head .count {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(220px, 22%) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(20px, 3vw, 48px);
+    padding: 22px 0;
+    border-bottom: 0.5px solid var(--hairline-strong);
+    text-decoration: none;
+    color: var(--charcoal);
+    position: relative;
+    transition: background .25s ease, padding .25s ease;
+  }
+  .row::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--pad));
+    background: transparent;
+    transition: background .25s ease;
+    z-index: -1;
+  }
+  .row:hover::before { background: rgba(191,204,82,0.10); }
+  .row:hover .row-arrow { color: var(--lime-deep); transform: translate(3px, -3px); }
+  .row:hover .row-title { color: var(--charcoal); }
+  .row:hover .row-thumb .ph-overlay { opacity: 1; }
+
+  .row-thumb {
+    height: 120px;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: #E7E7C9;
+    border: 0.5px solid var(--hairline);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .row-thumb svg { display: block; width: 100%; height: 100%; }
+  .row-thumb .ph-label {
+    position: absolute; bottom: 8px; left: 10px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(27,27,27,0.55);
+  }
+  .ph-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(191,204,82,0.0), rgba(191,204,82,0.22));
+    opacity: 0; transition: opacity .25s ease;
+  }
+
+  .row-main { min-width: 0; display: grid; gap: 6px; }
+  .row-num-line { display: flex; align-items: baseline; gap: 14px; color: var(--muted); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+  .row-num-line .yr { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 14px; }
+  .row-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(26px, 3.2vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.012em;
+    margin: 0;
+  }
+  .row-client {
+    font-size: 14.5px;
+    color: rgba(27,27,27,0.66);
+    margin-top: 2px;
+  }
+  .row-meta {
+    display: flex; align-items: center; gap: 20px;
+    justify-self: end;
+  }
+  .row-tags { display: flex; flex-wrap: wrap; gap: 6px; max-width: 280px; justify-content: flex-end; }
+  .pill {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--charcoal);
+    border: 0.5px solid rgba(27,27,27,0.08);
+    white-space: nowrap;
+  }
+  .row-arrow {
+    width: 36px; height: 36px;
+    color: var(--charcoal);
+    transition: color .25s ease, transform .25s ease;
+    flex: 0 0 auto;
+  }
+
+  /* ---------- CONTACT BLOCK ---------- */
+  .contact {
+    padding: clamp(56px, 8vw, 110px) var(--pad);
+    background: var(--lime);
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 60px);
+  }
+  .contact h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(32px, 4.4vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0;
+    max-width: 16ch;
+  }
+  .contact-link {
+    justify-self: end;
+    display: inline-flex; align-items: center; gap: 14px;
+    text-decoration: none; color: var(--charcoal);
+    font-size: clamp(18px, 1.6vw, 22px);
+    font-weight: 600;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--charcoal);
+  }
+  .contact-link .ar { transition: transform .25s ease; display: inline-block; }
+  .contact-link:hover .ar { transform: translate(3px, -3px); }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    background: var(--ivory);
+    position: relative;
+    overflow: hidden;
+    padding: clamp(40px, 5vw, 64px) 0 0;
+    height: clamp(420px, 46vw, 640px);
+  }
+  .footer-dot {
+    position: absolute;
+    top: clamp(40px, 5vw, 56px);
+    right: clamp(20px, 3.5vw, 56px);
+    width: 12px; height: 12px; border-radius: 999px;
+    background: var(--lime);
+    z-index: 2;
+  }
+  .ghost {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    color: var(--ghost);
+    line-height: 0.82;
+    letter-spacing: -0.045em;
+    font-size: clamp(180px, 28vw, 460px);
+    white-space: nowrap;
+    user-select: none;
+  }
+  .ghost.l1 { bottom: 48%; }
+  .ghost.l2 { bottom: 0; }
+
+  /* ---------- MENU OVERLAY ---------- */
+  .menu-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: var(--ivory);
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s ease;
+    display: flex; flex-direction: column;
+  }
+  .menu-overlay.open { opacity: 1; pointer-events: auto; }
+  .menu-top {
+    padding: 22px var(--pad);
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 0.5px solid var(--hairline);
+  }
+  .menu-close {
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 0.5px solid var(--hairline);
+    background: transparent;
+    cursor: pointer;
+    display: grid; place-items: center;
+    position: relative;
+  }
+  .menu-close::before, .menu-close::after {
+    content: ""; position: absolute; width: 16px; height: 1.25px; background: var(--charcoal);
+    top: 50%; left: 50%;
+  }
+  .menu-close::before { transform: translate(-50%,-50%) rotate(45deg); }
+  .menu-close::after  { transform: translate(-50%,-50%) rotate(-45deg); }
+  .menu-body {
+    flex: 1; padding: clamp(40px, 6vw, 80px) var(--pad);
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 60px);
+  }
+  .menu-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .menu-links a {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(40px, 7vw, 96px);
+    line-height: 1.05;
+    color: var(--charcoal); text-decoration: none;
+    letter-spacing: -0.015em;
+    transition: color .2s ease, transform .2s ease;
+    display: inline-block;
+  }
+  .menu-links a:hover { color: var(--lime-deep); transform: translateX(8px); }
+  .menu-meta { align-self: end; display: grid; gap: 18px; font-size: 13px; color: var(--muted); }
+  .menu-meta strong { color: var(--charcoal); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 11.5px; display: block; margin-bottom: 6px; }
+
+  @media (max-width: 900px) {
+    .page-head { grid-template-columns: 1fr; align-items: start; }
+    .row { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
+    .row-thumb { height: 200px; }
+    .row-meta { justify-self: start; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .row-tags { justify-content: flex-start; }
+    .contact { grid-template-columns: 1fr; }
+    .contact-link { justify-self: start; }
+    .menu-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wordmark">
+    <a href="Homepage.html">
+      <div class="name">A Common Measure</div>
+      <div class="sub serif">Research Studio</div>
+    </a>
+  </div>
+  <button class="menu-btn" id="menuOpen" aria-label="Open menu">
+    <span class="bars"><span></span><span></span></span>
+  </button>
+</header>
+
+<main>
+  <section class="page-head" data-screen-label="01 Header">
+    <div>
+      <div class="crumbs">
+        <a href="Homepage.html">Index</a>
+        <span class="sep">/</span>
+        <span>Case Studies</span>
+      </div>
+      <h1 class="page-title">Case <br/>studies</h1>
+    </div>
+    <p class="page-lede">
+      A working catalogue of the research, data, and publishing projects we
+      take on — selected for what they reveal about method, not for prestige.
+      Each entry traces the question we were asked, the instruments we
+      designed, and what the work made visible.
+    </p>
+  </section>
+
+  <section class="list" data-screen-label="02 List">
+    <div class="list-head">
+      <div class="eyebrow"><span class="em"></span>Recent &amp; Ongoing</div>
+      <div class="count">(03 studies)</div>
+    </div>
+
+    <a class="row" href="#case-01">
+      <div class="row-thumb" style="background:#A8B544">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="s1" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+              <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(27,27,27,0.06)" stroke-width="6"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="180" fill="#A8B544"/>
+          <rect width="320" height="180" fill="url(#s1)"/>
+        </svg>
+        <div class="ph-overlay"></div>
+        <div class="ph-label">— Project still</div>
+      </div>
+      <div class="row-main">
+        <div class="row-num-line">
+          <span>No. 01</span>
+          <span class="yr">2025 — ongoing</span>
+        </div>
+        <h2 class="row-title">A method, not yet a portfolio</h2>
+        <div class="row-client">Internal — a note on starting out</div>
+      </div>
+      <div class="row-meta">
+        <div class="row-tags">
+          <span class="pill">Research Design</span>
+          <span class="pill">Studio</span>
+        </div>
+        <svg class="row-arrow" viewBox="0 0 32 32" fill="none">
+          <path d="M10 22L22 10M22 10H12M22 10V20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </a>
+
+    <a class="row" href="#case-02">
+      <div class="row-thumb" style="background:#C7D266">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="s2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
+              <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(27,27,27,0.05)" stroke-width="5"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="180" fill="#C7D266"/>
+          <rect width="320" height="180" fill="url(#s2)"/>
+        </svg>
+        <div class="ph-overlay"></div>
+        <div class="ph-label">— Project still</div>
+      </div>
+      <div class="row-main">
+        <div class="row-num-line">
+          <span>No. 02</span>
+          <span class="yr">Open brief</span>
+        </div>
+        <h2 class="row-title">Looking for our first collaborator</h2>
+        <div class="row-client">Reserved — your project here</div>
+      </div>
+      <div class="row-meta">
+        <div class="row-tags">
+          <span class="pill">Inquiry</span>
+          <span class="pill">Data Design</span>
+        </div>
+        <svg class="row-arrow" viewBox="0 0 32 32" fill="none">
+          <path d="M10 22L22 10M22 10H12M22 10V20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </a>
+
+    <a class="row" href="#case-03">
+      <div class="row-thumb" style="background:#9CAA3F">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="s3" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(27,27,27,0.07)" stroke-width="7"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="180" fill="#9CAA3F"/>
+          <rect width="320" height="180" fill="url(#s3)"/>
+        </svg>
+        <div class="ph-overlay"></div>
+        <div class="ph-label">— Project still</div>
+      </div>
+      <div class="row-main">
+        <div class="row-num-line">
+          <span>No. 03</span>
+          <span class="yr">In preparation</span>
+        </div>
+        <h2 class="row-title">A field guide we&rsquo;re writing as we go</h2>
+        <div class="row-client">Studio publication — forthcoming</div>
+      </div>
+      <div class="row-meta">
+        <div class="row-tags">
+          <span class="pill">Knowledge Systems</span>
+          <span class="pill">Editorial</span>
+        </div>
+        <svg class="row-arrow" viewBox="0 0 32 32" fill="none">
+          <path d="M10 22L22 10M22 10H12M22 10V20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </a>
+  </section>
+
+  <section class="contact" data-screen-label="03 Contact">
+    <h2>Have a question that deserves a careful answer?</h2>
+    <a class="contact-link" href="mailto:hello@commonmeasure.studio">
+      hello@commonmeasure.studio
+      <span class="ar">↗</span>
+    </a>
+  </section>
+
+  <footer class="footer" data-screen-label="04 Footer">
+    <div class="footer-dot"></div>
+    <div class="ghost l1">common</div>
+    <div class="ghost l2">measure</div>
+  </footer>
+</main>
+
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-top">
+    <div class="wordmark">
+      <a href="Homepage.html">
+        <div class="name">A Common Measure</div>
+        <div class="sub serif">Research Studio</div>
+      </a>
+    </div>
+    <button class="menu-close" id="menuClose" aria-label="Close menu"></button>
+  </div>
+  <div class="menu-body">
+    <ul class="menu-links">
+      <li><a href="Homepage.html">Index</a></li>
+      <li><a href="Case Studies.html">Case Studies</a></li>
+      <li><a href="About.html">About</a></li>
+      <li><a href="mailto:hello@commonmeasure.studio">Contact</a></li>
+    </ul>
+    <div class="menu-meta">
+      <div>
+        <strong>Studio</strong>
+        12 rue de la Roquette<br/>
+        75011 Paris, France
+      </div>
+      <div>
+        <strong>Contact</strong>
+        hello@commonmeasure.studio
+      </div>
+      <div>
+        <strong>Office hours</strong>
+        Mon — Fri, 09:00 — 18:00 CET
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // sticky nav border
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // menu
+  const overlay = document.getElementById('menuOverlay');
+  document.getElementById('menuOpen').addEventListener('click', () => {
+    overlay.classList.add('open'); document.body.style.overflow = 'hidden';
+  });
+  document.getElementById('menuClose').addEventListener('click', () => {
+    overlay.classList.remove('open'); document.body.style.overflow = '';
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+  });
+</script>
+</body>
+</html>
