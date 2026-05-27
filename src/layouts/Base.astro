@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  currentPage?: 'index' | 'case-studies' | 'about';
+}
+const { title, currentPage } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+</head>
+<body>
+
+  <header class="nav" id="site-nav" role="banner">
+    <div class="wordmark">
+      <a href="/">
+        <div class="name">A Common Measure</div>
+        <div class="sub">Research Studio</div>
+      </a>
+    </div>
+    <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <!-- Menu overlay -->
+  <div class="menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="menu-top">
+      <div class="wordmark">
+        <a href="/">
+          <div class="name">A Common Measure</div>
+          <div class="sub">Research Studio</div>
+        </a>
+      </div>
+      <button class="menu-close" id="menu-close" aria-label="Close menu"></button>
+    </div>
+    <nav class="menu-body">
+      <ul class="menu-links">
+        <li><a href="/" class={currentPage === 'index' ? 'active' : ''}>Index</a></li>
+        <li><a href="/case-studies" class={currentPage === 'case-studies' ? 'active' : ''}>Case Studies</a></li>
+        <li><a href="/about" class={currentPage === 'about' ? 'active' : ''}>About</a></li>
+        <li><a href="mailto:hello@commonmeasure.studio">Contact</a></li>
+      </ul>
+      <div class="menu-meta">
+        <div>
+          <strong>Studio</strong>
+          12 rue de la Roquette<br />
+          75011 Paris, France
+        </div>
+        <div>
+          <strong>Contact</strong>
+          hello@commonmeasure.studio
+        </div>
+        <div>
+          <strong>Office hours</strong>
+          Mon — Fri, 09:00 — 18:00 CET
+        </div>
+      </div>
+    </nav>
+  </div>
+
+</body>
+
+<script>
+  // Sticky nav border
+  const nav = document.getElementById('site-nav')!;
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+
+  // Menu open/close
+  const overlay = document.getElementById('menu-overlay')!;
+  const openBtn = document.getElementById('menu-open')!;
+  const closeBtn = document.getElementById('menu-close')!;
+
+  function openMenu() {
+    overlay.classList.add('open');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function closeMenu() {
+    overlay.classList.remove('open');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    openBtn.focus();
+  }
+
+  openBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) {
+      closeMenu();
+    }
+  });
+</script>
+</html>
